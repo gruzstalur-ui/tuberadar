@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TubeRadar — бесплатный помощник для YouTube</title>
+  <meta name="description" content="Бесплатный инструмент для YouTube: ключевые слова, SEO видео, аналитика каналов, тренды, теги.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23ff3b5c'/><path d='M40 32 L70 50 L40 68Z' fill='white'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--accent)"/><path d="M40 32 L70 50 L40 68Z" fill="#fff"/></svg>
+      <span>Tube<b>Radar</b></span>
+    </a>
+    <nav id="nav">
+      <div class="nav-group">Обзор</div>
+      <a href="#/" data-route=""><i>🏠</i>Главная</a>
+      <div class="nav-group">Исследование</div>
+      <a href="#/keywords" data-route="keywords"><i>🔑</i>Ключевые слова</a>
+      <a href="#/outliers" data-route="outliers"><i>🚀</i>Выстрелившие видео</a>
+      <a href="#/trends" data-route="trends"><i>🔥</i>Тренды</a>
+      <div class="nav-group">Аналитика</div>
+      <a href="#/video" data-route="video"><i>🎬</i>Анализ видео</a>
+      <a href="#/channel" data-route="channel"><i>📺</i>Анализ канала</a>
+      <a href="#/competitors" data-route="competitors"><i>⚔️</i>Конкуренты</a>
+      <div class="nav-group">Оптимизация</div>
+      <a href="#/tools?tab=tags" data-route="tools:tags"><i>🏷️</i>Генератор тегов</a>
+      <a href="#/tools?tab=title" data-route="tools:title"><i>✍️</i>Оценка заголовка</a>
+      <a href="#/tools?tab=desc" data-route="tools:desc"><i>📝</i>Шаблон описания</a>
+      <a href="#/tools?tab=money" data-route="tools:money"><i>💰</i>Калькулятор дохода</a>
+      <div class="nav-group">Прочее</div>
+      <a href="#/settings" data-route="settings"><i>⚙️</i>Настройки и ключ</a>
+    </nav>
+    <div class="quota" id="quotaBox"></div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+      <form id="globalSearch" class="global-search" autocomplete="off">
+        <input name="q" type="search" placeholder="Ссылка на видео, канал (@handle) или ключевое слово…">
+      </form>
+      <button class="icon-btn" id="themeBtn" title="Сменить тему" aria-label="Сменить тему">🌓</button>
+    </header>
+    <div id="view" class="view"></div>
+    <footer class="foot muted">TubeRadar — бесплатный open-source инструмент. Данные: YouTube Data API v3. Не связан с YouTube/Google или vidIQ.</footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script src="js/views/home.js"></script>
+<script src="js/views/keywords.js"></script>
+<script src="js/views/video.js"></script>
+<script src="js/views/channel.js"></script>
+<script src="js/views/competitors.js"></script>
+<script src="js/views/trends.js"></script>
+<script src="js/views/outliers.js"></script>
+<script src="js/views/tools.js"></script>
+<script src="js/views/settings.js"></script>
+<script>App.start();</script>
+</body>
+</html>
