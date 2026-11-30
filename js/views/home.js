@@ -25,7 +25,7 @@ App.register('', {
         <p class="muted small" style="margin-top:10px">Например: <a href="#/keywords?q=${encodeURIComponent('монтаж видео')}">монтаж видео</a> ·
           <a href="#/channel?q=%40YouTube">@YouTube</a> · <a href="#/trends">тренды России</a></p>
       </section>
-      ${API.key ? '' : `<div class="alert warn" style="margin-bottom:16px"><b>🔑 Подключите бесплатный API-ключ YouTube</b>
+      ${API.key ? '' : `<div class="alert warn"><b>🔑 Подключите бесплатный API-ключ YouTube</b>
         <p>Генератор тегов, подсказки и калькуляторы работают сразу. Для статистики видео и каналов нужен ключ Google — он бесплатный (10 000 единиц в день ≈ 100 анализов ключевых слов или тысячи анализов видео).</p>
         <a class="btn primary" href="#/settings">Получить ключ за 3 минуты</a></div>`}
       <div class="grid cards">${tools.map(([r, i, t, d, b]) => `

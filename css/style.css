@@ -63,6 +63,7 @@ textarea{width:100%;resize:vertical;min-height:90px}
 /* components */
 .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}
 .card+.card,.card+.grid,.grid+.card,.grid+.grid,.alert+.card,.alert+.grid{margin-top:16px}
+.grid>.card,.grid>.vcard{margin-top:0}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .card-head h2{margin:0}
 .grid{display:grid;gap:16px}
